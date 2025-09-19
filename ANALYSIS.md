@@ -23,8 +23,10 @@ for i = 1 to n
   s = s + t * b[n-i+1]
   t = 2 * t
 ```
+The innermost loop contains two statements and this loop runs (n-1) times. Before this,
+There are two statements which run once each (these are not contained within any sort of loop).
+We can therefore say that, for an input of size n, there will be S = 3(n-1) + 2 or 3n - 1 statements called.
 
-[your answer here]
 
 ---
 
@@ -40,7 +42,8 @@ for i = 1 to n
     s = s + i*j
 ```
 
-[your answer here]
+The innermost loop runs (n-1) times calls and 2 statements and the loop in which it is contained runs (n-1) times and
+calls one statement, so for an input of size n, there should be (2n-2)*(n-1)+1 or 2(n^2) - (4n) + 3 statements called.
 
 ---
 
@@ -56,7 +59,8 @@ for i = 1 to n
       A[i, j, k] = A[i, j, k] + A[j, k, i] * A[k, i, j]
 ```
 
-[your answer here]
+The innermost statements is nested within three loops which each run (n-1) times. The innermost loop calls 2 statements and
+all others call 1 statement, so for an input of size n, there should be (2n-2)*(n-1)*(n-1) or 2(n^3) - 6(n^2) - (2n) - 2 called statements.
 
 ---
 
@@ -74,7 +78,10 @@ for i = 1 to n
     s = s + t
 ```
 
-[your answer here]
+The number of times the outermost loop runs i-1 times and i scales linearly with n, but the inner loop runs j-1 times and scales with
+n according to a trinagular pattern (1 time if n = 1, 3 times if n = 2, 6 times if n = 3, and so on). The innermost loop calls three
+statements each time it runs, so the number of times this specific loop runs is equivalent to 3*(T_n) = 3n(n-1)/2 times. So the total number
+of statements called for a positive input of size n is 3*(T_n)*(n-1) + 2 or 2 + ((3(n^3) - 6(n^2) + 3n) / 2) times.
 
 ---
 
@@ -90,5 +97,7 @@ while (n > 1)
   n = n / 2
 ```
 
-[your answer here]
+Assuming every input n is a power of 2, we should expect the "while" loop to run lg(n) times (base 2) - we divide n by 2 each time the loop runs 
+and, by definition, a logarithm of n is the number derived from dividing n by the base repeatedly until n = 1. Within the loop, there are 3 statements
+called each time the loop runs, so the total number of statements called for an input of size n is (lg(3n)) + 1.
 

@@ -73,6 +73,9 @@ public class AlgorithmAnalysisTest {
         
         System.out.println("\nn=3:");
         AlgorithmAnalysis.algorithm4(3);
+
+        System.out.println("\nn=4:");
+        AlgorithmAnalysis.algorithm4(4);
     }
 
     @Test
